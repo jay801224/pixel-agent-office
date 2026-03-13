@@ -1,0 +1,154 @@
+import { useState } from 'react'
+import { SettingsModal } from './SettingsModal.js'
+
+interface BottomToolbarProps {
+  isEditMode: boolean
+  onOpenClaude: () => void
+  onToggleEditMode: () => void
+  isLivestreamMode: boolean
+  onToggleLivestreamMode: () => void
+  isDebugMode: boolean
+  onToggleDebugMode: () => void
+}
+
+const wrapperStyle: React.CSSProperties = {
+  position: 'absolute',
+  bottom: 8,
+  left: '50%',
+  transform: 'translateX(-50%)',
+  zIndex: 'var(--pixel-controls-z)',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  gap: 0,
+}
+
+const panelStyle: React.CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 4,
+  background: 'var(--pixel-bg)',
+  border: '3px solid var(--evosports-purple)',
+  borderRadius: 0,
+  padding: '4px 6px',
+  boxShadow: 'var(--pixel-shadow)',
+}
+
+const brandingStyle: React.CSSProperties = {
+  fontSize: '11px',
+  letterSpacing: '0.18em',
+  color: 'rgba(200, 170, 255, 0.6)',
+  userSelect: 'none',
+  paddingTop: 3,
+}
+
+const btnBase: React.CSSProperties = {
+  padding: '5px 10px',
+  fontSize: '24px',
+  color: 'var(--pixel-text)',
+  background: 'var(--pixel-btn-bg)',
+  border: '2px solid transparent',
+  borderRadius: 0,
+  cursor: 'pointer',
+}
+
+const btnActive: React.CSSProperties = {
+  ...btnBase,
+  background: 'var(--evosports-purple-active)',
+  border: '2px solid var(--evosports-purple)',
+}
+
+
+export function BottomToolbar({
+  isEditMode,
+  onOpenClaude,
+  onToggleEditMode,
+  isLivestreamMode,
+  onToggleLivestreamMode,
+  isDebugMode,
+  onToggleDebugMode,
+}: BottomToolbarProps) {
+  const [hovered, setHovered] = useState<string | null>(null)
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false)
+
+  return (
+    <div style={wrapperStyle}>
+      <div style={panelStyle}>
+        <button
+          onClick={onOpenClaude}
+          onMouseEnter={() => setHovered('agent')}
+          onMouseLeave={() => setHovered(null)}
+          style={{
+            ...btnBase,
+            padding: '5px 12px',
+            background:
+              hovered === 'agent'
+                ? 'var(--pixel-agent-hover-bg)'
+                : 'var(--pixel-agent-bg)',
+            border: '2px solid var(--pixel-agent-border)',
+            color: 'var(--pixel-agent-text)',
+          }}
+        >
+          + Agent
+        </button>
+        <button
+          onClick={onToggleEditMode}
+          onMouseEnter={() => setHovered('edit')}
+          onMouseLeave={() => setHovered(null)}
+          style={
+            isEditMode
+              ? { ...btnActive }
+              : {
+                  ...btnBase,
+                  background: hovered === 'edit' ? 'var(--evosports-purple-hover)' : btnBase.background,
+                }
+          }
+          title="Edit office layout"
+        >
+          Layout
+        </button>
+        <button
+          onClick={onToggleLivestreamMode}
+          onMouseEnter={() => setHovered('livestream')}
+          onMouseLeave={() => setHovered(null)}
+          style={
+            isLivestreamMode
+              ? { ...btnActive }
+              : {
+                  ...btnBase,
+                  background: hovered === 'livestream' ? 'var(--evosports-purple-hover)' : btnBase.background,
+                }
+          }
+          title="Show all agent overlays"
+        >
+          Livestream
+        </button>
+        <div style={{ position: 'relative' }}>
+          <button
+            onClick={() => setIsSettingsOpen((v) => !v)}
+            onMouseEnter={() => setHovered('settings')}
+            onMouseLeave={() => setHovered(null)}
+            style={
+              isSettingsOpen
+                ? { ...btnActive }
+                : {
+                    ...btnBase,
+                    background: hovered === 'settings' ? 'var(--evosports-purple-hover)' : btnBase.background,
+                  }
+            }
+            title="Settings"
+          >
+            Settings
+          </button>
+          <SettingsModal
+            isOpen={isSettingsOpen}
+            onClose={() => setIsSettingsOpen(false)}
+            isDebugMode={isDebugMode}
+            onToggleDebugMode={onToggleDebugMode}
+          />
+        </div>
+      </div>
+      <div style={brandingStyle}>⊕ EVOSPORTS</div>
+    </div>
+  )
+}

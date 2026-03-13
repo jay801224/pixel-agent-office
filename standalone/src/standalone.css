@@ -1,0 +1,10 @@
+/* Provide VS Code CSS variable fallbacks for standalone mode */
+:root {
+  --vscode-foreground: rgba(255, 255, 255, 0.85);
+  --vscode-editor-background: #1e1e2e;
+  --vscode-charts-yellow: #cca700;
+  --vscode-charts-blue: #3794ff;
+  --vscode-charts-green: #89d185;
+  --vscode-list-activeSelectionBackground: rgba(255, 255, 255, 0.04);
+  --vscode-widget-border: rgba(255, 255, 255, 0.12);
+}
